@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YIELD AGENT</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#070b0e;color:#e8eef2;font-family:sans-serif}
+nav{background:#0a0f13;border-bottom:1px solid #1e2d35;padding:0 16px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:99}
+.logo{font-family:'Bebas Neue';font-size:22px;letter-spacing:4px;color:#d4a843;padding:12px 0;margin-right:12px}
+.logo span{color:#2dd4bf}
+.nb{background:transparent;border:1px solid transparent;color:#6b8090;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:6px 10px;cursor:pointer;border-radius:2px}
+.nb.on{color:#2dd4bf;border-color:#1e2d35;background:rgba(45,212,191,.06)}
+.pg{display:none;padding:16px}.pg.on{display:block}
+.sbar{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;margin-bottom:14px}
+.sbox{background:#0c1419;border:1px solid #1e2d35;border-radius:3px;padding:10px 14px}
+.sv{font-family:'Bebas Neue';font-size:24px;line-height:1}
+.sl{font-size:9px;color:#3a5060;letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+#btn{font-family:'Bebas Neue';font-size:16px;letter-spacing:3px;padding:10px 18px;cursor:pointer;border-radius:3px;border:1px solid #4ade80;background:rgba(74,222,128,.08);color:#4ade80}
+#btn.run{border-color:#f87171;background:rgba(248,113,113,.08);color:#f87171}
+.grid{display:grid;grid-template-columns:240px 1fr;gap:12px}
+.term{background:#040d09;border:1px solid #1e2d35;border-radius:4px;height:460px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.th{padding:9px 12px;border-bottom:1px solid #1e2d35;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3a5060}
+.dot.on{background:#4ade80;box-shadow:0 0 6px #4ade80;animation:pd 1.5s infinite}
+.tl{flex:1;overflow-y:auto;padding:10px 12px;font-family:'JetBrains Mono';font-size:11px}
+.res{overflow-y:auto;max-height:460px}
+.card{background:#0c1419;border:1px solid #2dd4bf;border-radius:4px;padding:16px;margin-bottom:12px}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.ctitle{font-family:'Bebas Neue';font-size:22px;letter-spacing:2px;line-height:1}
+.cloc{font-size:10px;color:#3a5060;margin-top:3px}
+.badges{display:flex;gap:8px}
+.br{text-align:center;border-radius:3px;padding:7px 12px;background:rgba(74,222,128,.08);border:1px solid #4ade80}
+.ba{text-align:center;border-radius:3px;padding:7px 12px;background:rgba(212,168,67,.08);border:1px solid #d4a843}
+.bv{font-family:'Bebas Neue';font-size:20px;line-height:1}
+.bl{font-size:8px;color:#3a5060}
+.stag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:2px;border:1px solid;display:inline-block;margin-bottom:10px}
+.desc{font-size:13px;line-height:1.7;color:#9bb0bb;margin-bottom:12px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mbox{background:#080c0f;border:1px solid #1e2d35;border-radius:3px;padding:9px 10px}
+.mv{font-size:12px;color:#c8d8e0;margin-bottom:2px}
+.ml{font-size:8px;color:#3a5060;letter-spacing:1.5px;text-transform:uppercase}
+.ibox{background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.25);border-radius:3px;padding:10px 12px;margin-bottom:10px}
+.it{font-size:12px;color:#c084fc;line-height:1.6}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.rbox{background:rgba(248,113,113,.05);border:1px solid rgba(248,113,113,.2);border-radius:3px;padding:9px}
+.mbox2{background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.2);border-radius:3px;padding:9px}
+.scbar{height:3px;background:#1e2d35;border-radius:99px;margin-bottom:10px}
+.scf{height:100%;border-radius:99px;transition:width 1s}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:9px;color:#3a5060;border:1px solid #1e2d35;padding:2px 6px;border-radius:2px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
+.pcard{background:#0c1419;border:1px solid #1e2d35;border-radius:3px;padding:12px}
+.hrow{background:#0c1419;border:1px solid #1e2d35;border-radius:3px;padding:11px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hrow:hover{border-color:rgba(212,168,67,.3)}
+.mover{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;align-items:center;justify-content:center;padding:16px}
+.mover.on{display:flex}
+.mbox3{background:#0c1419;border:1px solid #2dd4bf;border-radius:4px;max-width:580px;width:100%;max-height:85vh;overflow-y:auto;padding:20px}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:340px;color:#1e2d35}
+.et{font-family:'Bebas Neue';font-size:20px;letter-spacing:4px;text-align:center}
+.stit{font-size:9px;color:#3a5060;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.scanline{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#2dd4bf,transparent);animation:sb 1.5s linear infinite;display:none}
+@keyframes pd{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes sb{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.sbar{grid-template-columns:1fr 1fr}#btn{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">YIELD <span>AGENT</span></div>
+  <button class="nb on" onclick="showTab('live',this)">⚡ Live</button>
+  <button class="nb" onclick="showTab('hist',this)">📋 Historique</button>
+</nav>
+<div id="pg-live" class="pg on">
+  <div class="sbar">
+    <div class="sbox"><div class="sv" id="s1" style="color:#2dd4bf">0</div><div class="sl">Scans</div></div>
+    <div class="sbox"><div class="sv" id="s2" style="color:#4ade80">—</div><div class="sl">Meilleur ROI</div></div>
+    <div class="sbox"><div class="sv" id="s3" style="color:#a78bfa">0</div><div class="sl">Pays</div></div>
+    <button id="btn" onclick="toggle()">▶ LANCER</button>
+  </div>
+  <div class="grid">
+    <div class="term">
+      <div class="th">
+        <div class="dot" id="dot"></div>
+        <span id="tst" style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#3a5060">INACTIF</span>
+        <div class="scanline" id="sl"></div>
+      </div>
+      <div class="tl" id="logs"><div style="text-align:center;padding:40px 0;color:#1e2d35;font-size:10px;letter-spacing:2px">LANCE L'AGENT</div></div>
+    </div>
+    <div class="res" id="res"><div class="empty"><div style="font-size:40px;opacity:.04;margin-bottom:12px">⚡</div><div class="et">L'AGENT ATTEND<br>TES ORDRES</div></div></div>
+  </div>
+</div>
+<div id="pg-hist" class="pg">
+  <div style="font-family:'Bebas Neue';font-size:24px;letter-spacing:4px;margin-bottom:14px">Historique <span style="color:#2dd4bf" id="hc"></span></div>
+  <div id="hl"></div>
+</div>
+<div class="mover" id="modal" onclick="closeModal()">
+  <div class="mbox3" onclick="event.stopPropagation()">
+    <button onclick="closeModal()" style="background:none;border:none;color:#6b8090;font-size:20px;cursor:pointer;float:right">✕</button>
+    <div id="mb"></div>
+  </div>
+</div>
+<script>
+let agentOn=false,scans=[],curTab='live';
+const LC={start:'#4ade80',success:'#2dd4bf',info:'#6b8090',highlight:'#fbbf24',error:'#f87171'};
+function sc(s){
+  if(!s)return['rgba(80,80,80,.1)','#444','#888'];
+  if(s.includes('Commerce'))return['rgba(212,168,67,.12)','#d4a843','#f0c96a'];
+  if(s.includes('Immo'))return['rgba(59,130,246,.12)','#3b82f6','#60a5fa'];
+  if(s.includes('Import'))return['rgba(45,212,191,.12)','#2dd4bf','#2dd4bf'];
+  if(s.includes('nergie'))return['rgba(34,197,94,.12)','#22c55e','#4ade80'];
+  if(s.includes('Agri'))return['rgba(132,204,22,.12)','#84cc16','#a3e635'];
+  if(s.includes('Transport'))return['rgba(249,115,22,.12)','#f97316','#fb923c'];
+  return['rgba(236,72,153,.12)','#ec4899','#f472b6'];
+}
+function addLog(m,t='info'){
+  const el=document.getElementById('logs');
+  if(el.children[0]?.style.letterSpacing)el.innerHTML='';
+  const d=document.createElement('div');
+  d.style.cssText=`color:${LC[t]||'#6b8090'};padding:1px 0;line-height:1.7`;
+  d.textContent=m;el.appendChild(d);
+  while(el.children.length>80)el.removeChild(el.firstChild);
+  el.scrollTop=el.scrollHeight;
+}
+function connectSSE(){
+  const es=new EventSource('/api/events');
+  es.addEventListener('log',e=>{const d=JSON.parse(e.data);addLog(d.msg,d.type);});
+  es.addEventListener('scan',e=>{const d=JSON.parse(e.data);scans.unshift(d);if(scans.length>50)scans.pop();renderResult(d);});
+  es.addEventListener('stats',e=>{
+    const d=JSON.parse(e.data);
+    document.getElementById('s1').textContent=d.scanCount||0;
+    document.getElementById('s2').textContent=d.bestROI?d.bestROI+'%':'—';
+    document.getElementById('s3').textContent=d.countries||0;
+    agentOn=d.agentOn;updateBtn();
+  });
+  es.addEventListener('status',e=>{agentOn=JSON.parse(e.data).agentOn;updateBtn();});
+  es.addEventListener('scanning',e=>{
+    const d=JSON.parse(e.data);
+    document.getElementById('sl').style.display=d.scanning?'block':'none';
+    document.getElementById('tst').textContent=d.scanning?'EN COURS':(agentOn?'EN ATTENTE':'INACTIF');
+  });
+  es.onerror=()=>setTimeout(connectSSE,3000);
+}
+async function toggle(){await fetch(agentOn?'/api/agent/stop':'/api/agent/start',{method:'POST'});}
+function updateBtn(){
+  const b=document.getElementById('btn'),d=document.getElementById('dot'),t=document.getElementById('tst');
+  b.textContent=agentOn?'⏹ PAUSE':'▶ LANCER';
+  b.className=agentOn?'run':'';
+  d.className=agentOn?'dot on':'dot';
+  if(!agentOn&&t.textContent!=='EN COURS')t.textContent='INACTIF';
+}
+function cardHTML(d,full){
+  if(!d?.opp)return'';
+  const o=d.opp,[bg,brd,clr]=sc(o.sector);
+  const scc=o.confidence>=75?'#4ade80':o.confidence>=55?'#fbbf24':'#f87171';
+  let inner='';
+  if(full)inner=`
+    <p class="desc">${o.desc||''}</p>
+    <div class="mgrid">
+      <div class="mbox"><div class="mv" style="color:#60a5fa">${o.invest||''}</div><div class="ml">Investissement</div></div>
+      <div class="mbox"><div class="mv" style="color:#a78bfa">${o.payback||''}</div><div class="ml">Retour</div></div>
+      <div class="mbox"><div class="mv">${(o.delegation||'').slice(0,25)}...</div><div class="ml">Délégation</div></div>
+    </div>
+    <div class="ibox"><div style="font-size:9px;color:#a78bfa;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">💡 Insight exclusif</div><div class="it">${o.secret||''}</div></div>
+    <div class="rgrid">
+      <div class="rbox"><div style="font-size:9px;color:#f87171;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">⚠ Risque</div><div style="font-size:12px;color:#fca5a5;line-height:1.5">${o.risk||''}</div></div>
+      <div class="mbox2"><div style="font-size:9px;color:#4ade80;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">✓ Solution</div><div style="font-size:12px;color:#86efac;line-height:1.5">${o.mitigation||''}</div></div>
+    </div>
+    <div style="margin-bottom:4px;display:flex;justify-content:space-between;font-size:9px;color:#3a5060"><span>CONFIANCE</span><span style="color:${scc}">${o.confidence}%</span></div>
+    <div class="scbar"><div class="scf" style="width:${o.confidence}%;background:${scc}"></div></div>
+    <div class="tags">${(o.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    ${d.reason?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid #1e2d35;font-size:12px;color:#4a6070;line-height:1.6;font-style:italic">${d.reason}</div>`:''}
+  `;
+  return`<div class="card">
+    <div class="ctop">
+      <div><div class="ctitle">${o.flag||''} ${o.title||''}</div><div class="cloc">${o.city||''}, ${o.country||''}</div></div>
+      <div class="badges">
+        <div class="br"><div class="bv" style="color:#4ade80">${o.roi_pct||0}%</div><div class="bl">ROI/AN</div></div>
+        <div class="ba"><div class="bv" style="color:#d4a843">${o.monthly_net||''}</div><div class="bl">NET/MOIS</div></div>
+      </div>
+    </div>
+    <span class="stag" style="background:${bg};border-color:${brd};color:${clr}">${o.sector||''}</span>
+    ${inner}
+  </div>`;
+}
+function renderResult(d){
+  let h=`<div class="stit">🔥 MEILLEURE OPPORTUNITÉ</div>${cardHTML(d,true)}`;
+  if(d.others?.length){
+    h+=`<div class="stit" style="margin-top:14px">PISTES SECONDAIRES</div><div class="pgrid">`;
+    d.others.forEach(p=>{
+      const[bg,brd,clr]=sc(p.sector);
+      h+=`<div class="pcard">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:18px">${p.flag||''}</span><span class="stag" style="background:${bg};border-color:${brd};color:${clr};margin-bottom:0;font-size:8px">${p.sector||''}</span></div>
+        <div style="font-family:'Bebas Neue';font-size:15px;color:#e8eef2;margin-bottom:2px">${p.title||''}</div>
+        <div style="font-size:9px;color:#3a5060;margin-bottom:8px">${p.country||''}</div>
+        <div style="display:flex;gap:10px;margin-bottom:6px">
+          <div><div style="font-family:'Bebas Neue';font-size:18px;color:#4ade80">${p.roi_pct||0}%</div><div style="font-size:7px;color:#3a5060">ROI/AN</div></div>
+          <div><div style="font-family:'Bebas Neue';font-size:18px;color:#d4a843">${p.monthly_net||''}</div><div style="font-size:7px;color:#3a5060">MOIS</div></div>
+        </div>
+        <p style="font-size:11px;color:#4a6070;line-height:1.5">${p.desc||''}</p>
+      </div>`;
+    });
+    h+='</div>';
+  }
+  document.getElementById('res').innerHTML=h;
+}
+async function loadHist(){
+  try{const r=await fetch('/api/history');scans=await r.json();renderHist();}catch{}
+}
+function renderHist(){
+  document.getElementById('hc').textContent=`(${scans.length})`;
+  if(!scans.length){document.getElementById('hl').innerHTML='<div style="text-align:center;padding:60px;font-size:11px;color:#1e2d35;letter-spacing:2px">AUCUN SCAN</div>';return;}
+  document.getElementById('hl').innerHTML=scans.map((d,i)=>{
+    const o=d.opp,[bg,brd,clr]=sc(o?.sector);
+    return`<div class="hrow" onclick="openModal(${i})">
+      <div style="font-size:9px;color:#3a5060;min-width:28px">#${d.n||i+1}</div>
+      <div style="font-size:18px">${o?.flag||''}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-family:'Bebas Neue';font-size:15px;color:#c8d8e0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o?.title||''}</div>
+        <div style="font-size:9px;color:#3a5060">${o?.country||''}</div>
+      </div>
+      <span class="stag" style="background:${bg};border-color:${brd};color:${clr};margin-bottom:0;font-size:8px">${o?.sector||''}</span>
+      <div style="text-align:right">
+        <div style="font-family:'Bebas Neue';font-size:20px;color:#4ade80">${o?.roi_pct||0}%</div>
+        <div style="font-size:9px;color:#d4a843">${o?.monthly_net||''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function openModal(i){document.getElementById('mb').innerHTML=cardHTML(scans[i],true);document.getElementById('modal').classList.add('on');}
+function closeModal(){document.getElementById('modal').classList.remove('on');}
+function showTab(id,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='hist')loadHist();
+}
+connectSSE();
+</script>
+</body>
+</html>
